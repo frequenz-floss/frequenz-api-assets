@@ -2187,40 +2187,40 @@ scheduled active-power values.</p>
 <p>!!! note &#34;Direction&#34;
     The schedule direction is expressed from the perspective of the Frequenz
     balancing group.</p>
-<div class="language-text highlight"><pre><span></span><code>`IMPORT` means energy is imported into the Frequenz balancing group from
-the counterparty balancing group.
-
-`EXPORT` means energy is exported from the Frequenz balancing group to
-the counterparty balancing group.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>`IMPORT` means energy is imported into the Frequenz balancing group from
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>the counterparty balancing group.
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>`EXPORT` means energy is exported from the Frequenz balancing group to
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>the counterparty balancing group.
+</span></code></pre></div>
 <p>!!! note &#34;Delivery areas&#34;
     <code>frequenz_delivery_area</code> describes the delivery area of the Frequenz
     side of the scheduled exchange.</p>
-<div class="language-text highlight"><pre><span></span><code>`counterparty_delivery_area` describes the delivery area of the
-counterparty side of the scheduled exchange.
-
-These fields describe the schedule context. They do not imply that the
-Gridpool itself is assigned to a single delivery area.
-
-If both delivery areas are the same, the schedule represents an exchange
-within one delivery area.
-
-If they differ, the schedule represents an exchange across delivery areas
-and may be subject to additional matching, nomination, and capacity-right
-validation.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>`counterparty_delivery_area` describes the delivery area of the
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>counterparty side of the scheduled exchange.
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>These fields describe the schedule context. They do not imply that the
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>Gridpool itself is assigned to a single delivery area.
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>If both delivery areas are the same, the schedule represents an exchange
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>within one delivery area.
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>If they differ, the schedule represents an exchange across delivery areas
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>and may be subject to additional matching, nomination, and capacity-right
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>validation.
+</span></code></pre></div>
 <p>!!! note &#34;Effective validity&#34;
     <code>validity_period</code> describes the originally configured schedule period.</p>
-<div class="language-text highlight"><pre><span></span><code>If `cancel_time` is set, the schedule should only be considered
-effective until `cancel_time`, even if `validity_period.end_time` is
-later. The original configured end time remains available in
-`validity_period`.
-
-The API does not expose an active/inactive status because such a status
-is time-dependent. Consumers can derive it by comparing the schedule&amp;#39;s
-effective validity period with the timestamp at which they evaluate the
-schedule.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>If `cancel_time` is set, the schedule should only be considered
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>effective until `cancel_time`, even if `validity_period.end_time` is
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>later. The original configured end time remains available in
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>`validity_period`.
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>The API does not expose an active/inactive status because such a status
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>is time-dependent. Consumers can derive it by comparing the schedule&amp;#39;s
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>effective validity period with the timestamp at which they evaluate the
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>schedule.
+</span></code></pre></div>
 <table>
 <thead>
 <tr>
@@ -2503,11 +2503,11 @@ response. The current enterprise scope is always applied in addition to
 these filters.</p>
 <p>!!! note &#34;Filter Semantics&#34;
     Each repeated field is evaluated using logical OR.</p>
-<div class="language-text highlight"><pre><span></span><code>Different filter fields are combined using logical AND.
-
-If no filters are provided, all market-topology relations within the
-current enterprise scope are returned.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Different filter fields are combined using logical AND.
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>If no filters are provided, all market-topology relations within the
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>current enterprise scope are returned.
+</span></code></pre></div>
 <table>
 <thead>
 <tr>
@@ -2956,32 +2956,32 @@ balancing group, or when a Market Location is temporarily excluded due to
 metering/reporting issues.</p>
 <p>!!! note &#34;Multiple Market Locations per Microgrid&#34;
     A Microgrid can be associated with multiple Market Locations.</p>
-<div class="language-text highlight"><pre><span></span><code>This is common in markets where different Market Locations represent
-different metering or settlement roles. For example, a Microgrid can have
-separate Market Locations for import and export. It can also have
-multiple export Market Locations, for example when different feed-in
-assets, such as wind and solar generation, are assigned to different
-subsidy, settlement, or regulatory regimes.
-
-Each Microgrid-to-Market-Location association is represented as a
-separate MarketTopologyRelation.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>This is common in markets where different Market Locations represent
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>different metering or settlement roles. For example, a Microgrid can have
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>separate Market Locations for import and export. It can also have
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>multiple export Market Locations, for example when different feed-in
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>assets, such as wind and solar generation, are assigned to different
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>subsidy, settlement, or regulatory regimes.
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>Each Microgrid-to-Market-Location association is represented as a
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>separate MarketTopologyRelation.
+</span></code></pre></div>
 <p>!!! important &#34;Validation&#34;
     A relation must contain at least two of <code>gridpool_id</code>, <code>microgrid_id</code>,
     and <code>market_location</code>.</p>
-<div class="language-text highlight"><pre><span></span><code>If `gridpool_id` is unset, both `microgrid_id` and
-`market_location` must be set. In that case, the relation does
-not represent market participation, but the relation can remain as
-a Microgrid-to-Market-Location relation without Gridpool participation.
-Gridpool-specific fields, such as `delivery_area` and `participations`,
-no longer apply once `gridpool_id` is unset. If `gridpool_id` is set,
-`delivery_area` is required.
-
-`participations` are only valid when `gridpool_id` is set.
-
- If removing `gridpool_id` would leave only `microgrid_id` or only
-`market_location`, no valid relation remains.
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>If `gridpool_id` is unset, both `microgrid_id` and
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>`market_location` must be set. In that case, the relation does
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>not represent market participation, but the relation can remain as
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>a Microgrid-to-Market-Location relation without Gridpool participation.
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>Gridpool-specific fields, such as `delivery_area` and `participations`,
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>no longer apply once `gridpool_id` is unset. If `gridpool_id` is set,
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>`delivery_area` is required.
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>`participations` are only valid when `gridpool_id` is set.
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a> If removing `gridpool_id` would leave only `microgrid_id` or only
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>`market_location`, no valid relation remains.
+</span></code></pre></div>
 <table>
 <thead>
 <tr>
